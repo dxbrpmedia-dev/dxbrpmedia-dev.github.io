@@ -1,8 +1,10 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Central RP</title></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Central RP</title></head><body>
 <p id="m">Connecting…</p>
 <script>
-// TikTok returns here (fixed address). The state starts with the server's current tunnel name; forward everything there.
-var q=new URLSearchParams(location.search),s=q.get("state")||"",sub=s.split("~")[0];
-if(/^[a-z0-9-]{3,63}$/.test(sub)){location.replace("https://"+sub+".trycloudflare.com/tiktok/retorno"+location.search);}
-else{document.getElementById("m").textContent="This link is invalid or expired. Please open the authorization link again.";}
+// Fixed return address. The server's current address is read from /tunel.json (updated by the server on every restart);
+// if that fails, the start of the state carries it. Everything is forwarded there.
+var q=new URLSearchParams(location.search),s=q.get("state")||"",alt=s.split("~")[0],ok=/^[a-z0-9-]{3,63}$/;
+function ir(sub){if(ok.test(sub)){location.replace("https://"+sub+".trycloudflare.com/tiktok/retorno"+location.search);return true}return false}
+fetch("/tunel.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!ir(j.sub))throw 0})
+.catch(function(){if(!ir(alt))document.getElementById("m").textContent="This link is invalid or expired. Please open the authorization link again.";});
 </script></body></html>
