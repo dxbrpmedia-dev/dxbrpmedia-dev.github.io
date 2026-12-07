@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width"><title>Central RP</title></head><body style="font-family:sans-serif;padding:24px">
+<p id="m">Abrindo…</p>
+<script>
+// Stable link for the Telegram buttons. The part after # never leaves the phone; the server's current address comes from /tunel.json.
+var h=location.hash.slice(1),ok=/^[A-Za-z0-9_-]{10,64}\/[a-z-]{2,20}(\/[a-z]{2,12})?$/.test(h);
+function erro(){document.getElementById("m").textContent="Não consegui abrir agora. Volte ao Telegram e toque no botão de novo em 1 minuto.";}
+if(!ok){erro()}else{fetch("/tunel.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+if(!/^[a-z0-9-]{3,63}$/.test(j.sub))throw 0;var p=h.split("/");
+location.replace("https://"+j.sub+".trycloudflare.com/c/"+p[0]+"/"+p[1]+(p[2]?"?p="+p[2]:""));}).catch(erro);}
+</script></body></html>
