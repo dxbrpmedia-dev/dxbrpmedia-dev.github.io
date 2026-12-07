@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Central RP</title></head><body>
+<p id="m">Connecting…</p>
+<script>
+// Fixed return address. The server's current address is read from /tunel.json (updated by the server on every restart);
+// if that fails, the start of the state carries it. Everything is forwarded there.
+var q=new URLSearchParams(location.search),s=q.get("state")||"",alt=s.split("~")[0],ok=/^[a-z0-9-]{3,63}$/;
+function ir(sub){if(ok.test(sub)){location.replace("https://"+sub+".trycloudflare.com/meta/retorno"+location.search);return true}return false}
+fetch("/tunel.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!ir(j.sub))throw 0})
+.catch(function(){if(!ir(alt))document.getElementById("m").textContent="This link is invalid or expired. Please open the authorization link again.";});
+</script></body></html>
