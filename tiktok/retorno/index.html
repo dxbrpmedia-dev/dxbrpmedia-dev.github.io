@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Central RP</title></head><body>
+<p id="m">Connecting…</p>
+<script>
+// TikTok returns here (fixed address). The state starts with the server's current tunnel name; forward everything there.
+var q=new URLSearchParams(location.search),s=q.get("state")||"",sub=s.split("~")[0];
+if(/^[a-z0-9-]{3,63}$/.test(sub)){location.replace("https://"+sub+".trycloudflare.com/tiktok/retorno"+location.search);}
+else{document.getElementById("m").textContent="This link is invalid or expired. Please open the authorization link again.";}
+</script></body></html>
